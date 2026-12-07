@@ -33,6 +33,7 @@ std::string getFileName(const std::string _path){
   // path separator is '\' even in MSYS2 (and since Cygwin 1.7 seems)
   // could be done in Boost::Filesystem but didn't want to carry over yet
   // another BINARY dependency (boost_filesystem-mt and boost_system-mt)
+  // TODO: make this cross-platform and use C++17 Filesystem STL (std::filesystem) when available (C++17).
   static const char* pathsep = "/\\";
   auto first = _path.find_last_of(pathsep) +1;
   auto last = _path.find_last_of('.');
