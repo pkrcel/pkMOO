@@ -1,5 +1,6 @@
+cmake_minimum_required(VERSION 3.10)
 project(pkMOO CXX)
-cmake_minimum_required(VERSION 2.8)
+
 
 # version numbers
 set(${PROJECT_NAME}_VERSION_MAJOR 0)
@@ -31,9 +32,9 @@ set(GLOB_SOURCE ${SRC_LIST} ${SRC_ERROR_LIST} ${SRC_LBX_LIST} ${SRC_TOOLS_LIST}
 # find all header files recursively in the project tree to add in the global
 # source tree to get all them in the IDE, regardless if used in a target or not
 # (VERY handy with QtCreator ^__^")
-file(GLOB_RECURSE global_headers "*.h")
-set(GLOB_SOURCE ${GLOB_SOURCE} ${global_headers})
-add_custom_target(global_fake SOURCES ${GLOB_SOURCE})
+# file(GLOB_RECURSE global_headers "*.h")
+# set(GLOB_SOURCE ${GLOB_SOURCE} ${global_headers})
+# add_custom_target(global_fake SOURCES ${GLOB_SOURCE})
 
 # add the binary tree to the search path for include files
 # so that we will eventually find Cmake Generated Headers
@@ -74,13 +75,10 @@ set(ALLEGRO_LIBS allegro-debug allegro_dialog-debug allegro_audio-debug
 # set Allegro Static Lib dependencies
 set(DEP_ALLEG_LIBS ogg opengl32)
 
-# set c++11 flags
-# we use with C++11 standard features when possible and statically link
-# the std libs (to ease distribution)
-# NOTE: this might still inject a dependency to libwinpthreads on Windows
-# to avoid that use a NON-posix threads enabled compiler.
+# set c++26 flags
+# we use with C++26 standard features when possible.
 # some handy g++ switches, we are still on windows only
-set(CMAKE_CXX_FLAGS "-std=c++11 -static-libstdc++ -static-libgcc -mwindows")
+set(CMAKE_CXX_FLAGS  "-std=c++26 -lstdc++exp -Wall -Wextra")
 
 # adding Tools subdir in which there's something to build
 add_subdirectory(${PROJECT_SOURCE_DIR}/src/tools)
@@ -93,8 +91,6 @@ add_subdirectory(${PROJECT_SOURCE_DIR}/src/tools)
 #                    "${PROJECT_SOURCE_DIR}/Resources"
 #                    "${PROJECT_BINARY_DIR}/Resources")
 
-
-#target_link_libraries(${PROJECT_NAME} TGUI2)
 #target_link_libraries(${PROJECT_NAME} ${ALLEGRO_LIBS})
 #target_link_libraries(${PROJECT_NAME} ${DEP_ALLEG_LIBS})
 
