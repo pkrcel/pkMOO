@@ -156,3 +156,16 @@ void LBXcontainer::DumpAllFiles()
         ii++;
     }
 }
+
+void LBXcontainer::DumpFile(unsigned int _filenum)
+{
+    unsigned int ii = _filenum;
+    string subspecname;
+    subspecname = (ii < subfilenames.size()) ? subfilenames[ii].first + "." : "";
+    ofstream tmpOutFile;
+    tmpOutFile.open(getFileName(filename) + "." + subspecname + format("{}", ii) + ".moo1file",
+                    ios::binary | ios::out);
+    tmpOutFile.write(reinterpret_cast<char *>(&subfiles[ii][0]),
+                     subfiles[ii].size() * sizeof(std::byte));
+    ii++;
+}
