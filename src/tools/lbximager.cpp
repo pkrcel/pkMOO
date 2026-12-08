@@ -1,16 +1,22 @@
 #include <iostream>
 #include <format>
-#include <cstring>
-
+#include <print>
 
 #include "lbxcontainer.h"
 #include "utilities.h"
 
 using std::cout;
+using std::print;
 
-
-int main(int argc, char* argv[])
+int main(int argc, char *argv[])
 {
+   (void)argc;
+   (void)argv;
+
+   print("LBX Imager v0.1\n");
+   print("part of the pkMOO Project\n");
+   print("currently not implemented, this is just a stub for the future GUI viewer\n");
+
    // try {
    //    if (!al_init()) return 3;
    //    ALLEGRO_DISPLAY *main_display = al_create_display(800,600);
@@ -93,5 +99,3 @@ int main(int argc, char* argv[])
    //}
    return 0;
 }
-
-

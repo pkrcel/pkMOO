@@ -29,13 +29,6 @@ aux_source_directory(${PROJECT_SOURCE_DIR}/src/utils SRC_UTILS_LIST)
 set(GLOB_SOURCE ${SRC_LIST} ${SRC_ERROR_LIST} ${SRC_LBX_LIST} ${SRC_TOOLS_LIST}
                 ${SRC_UTILS_LIST})
 
-# find all header files recursively in the project tree to add in the global
-# source tree to get all them in the IDE, regardless if used in a target or not
-# (VERY handy with QtCreator ^__^")
-# file(GLOB_RECURSE global_headers "*.h")
-# set(GLOB_SOURCE ${GLOB_SOURCE} ${global_headers})
-# add_custom_target(global_fake SOURCES ${GLOB_SOURCE})
-
 # add the binary tree to the search path for include files
 # so that we will eventually find Cmake Generated Headers
 include_directories("${PROJECT_BINARY_DIR}")
@@ -67,31 +60,28 @@ set(STANDARD_WIN_LIBS kernel32 user32 gdi32 winspool shell32 ole32 oleaut32
 #                 allegro_color-debug-static)
 
 # set Allegro Lib in dynamic-debug form
-set(ALLEGRO_LIBS allegro-debug allegro_dialog-debug allegro_audio-debug
-                 allegro_acodec-debug allegro_primitives-debug
-                 allegro_font-debug allegro_ttf-debug allegro_image-debug
-                 allegro_color-debug)
+# set(ALLEGRO_LIBS allegro-debug allegro_dialog-debug allegro_audio-debug
+#                  allegro_acodec-debug allegro_primitives-debug
+#                  allegro_font-debug allegro_ttf-debug allegro_image-debug
+#                  allegro_color-debug)
 
 # set Allegro Static Lib dependencies
-set(DEP_ALLEG_LIBS ogg opengl32)
+# set(DEP_ALLEG_LIBS ogg opengl32)
 
 # set c++26 flags
 # we use with C++26 standard features when possible.
 # some handy g++ switches, we are still on windows only
-set(CMAKE_CXX_FLAGS  "-std=c++26 -lstdc++exp -Wall -Wextra")
+set(CMAKE_CXX_FLAGS  "-std=c++26 -Wall -Wextra")
 
 # adding Tools subdir in which there's something to build
 add_subdirectory(${PROJECT_SOURCE_DIR}/src/tools)
 
 #add_dependencies(${PROJECT_NAME} copy_resources)
 
-#add_custom_command(
+# add_custom_command(
 #            TARGET ${PROJECT_NAME}
 #            COMMAND "${CMAKE_COMMAND}" -E copy_directory
 #                    "${PROJECT_SOURCE_DIR}/Resources"
 #                    "${PROJECT_BINARY_DIR}/Resources")
-
-#target_link_libraries(${PROJECT_NAME} ${ALLEGRO_LIBS})
-#target_link_libraries(${PROJECT_NAME} ${DEP_ALLEG_LIBS})
 
 #message("In ROOT  - Global SRC List: ${GLOB_SOURCE}")

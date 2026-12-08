@@ -13,9 +13,8 @@ target_link_libraries(${LBXDUMPTOOL} stdc++exp)
 # - LBX Image Viewer
 #   this is the Allegro tool to view images in a Master of Orion
 
-# set(LBXIMAGEVIEWER "moo1LBXimager")
-# add_executable(${LBXIMAGEVIEWER} lbximager.cpp ${SRC_LBX_LIST} ${SRC_UTILS_LIST})
-# target_link_libraries(${LBXIMAGEVIEWER} ${ALLEGRO_LIBS})
-# target_link_libraries(${LBXIMAGEVIEWER} ${DEP_ALLEG_LIBS})
-# target_link_libraries(${LBXIMAGEVIEWER} ${STANDARD_WIN_LIBS})
+set(LBXIMAGEVIEWER "moo1LBXimager")
+add_executable(${LBXIMAGEVIEWER} lbximager.cpp ${SRC_LBX_LIST} ${SRC_UTILS_LIST})
+target_link_libraries(${LBXIMAGEVIEWER} ${STANDARD_WIN_LIBS})
+target_link_libraries(${LBXIMAGEVIEWER} stdc++exp)
 
